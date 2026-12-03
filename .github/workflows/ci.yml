@@ -1,0 +1,25 @@
+name: Validate skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: jbangdev/setup-jbang@cc28889678db839e29433f42f9ff25f148b6d8de
+        with:
+          version: '0.143.0'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Validate metadata and bundled links
+        run: jbang tests/ValidateSkills.java
+      - name: Verify skill installation
+        run: bash tests/test-installation.sh
