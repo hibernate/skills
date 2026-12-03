@@ -34,9 +34,8 @@ npx skills add hibernate/skills --list
 npx skills add hibernate/skills --skill hibernate-metadata
 ```
 
+
 ## Contributing
 
-Place new skills in the directory that matches the work they support. In the
-`SKILL.md` description, explain what the skill helps an agent do and when to
-use it. Keep supporting files with the skill and link to them using relative
-paths.
+See the [contribution guide](CONTRIBUTING.md) for what belongs in this
+repository and how to write and validate skills.
