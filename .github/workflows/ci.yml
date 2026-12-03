@@ -13,15 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: jbangdev/setup-jbang@cc28889678db839e29433f42f9ff25f148b6d8de
         with:
-          python-version: '3.12'
+          version: '0.143.0'
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - name: Validate metadata and bundled links
-        run: |
-          python -m pip install PyYAML==6.0.3
-          python tests/validate_skills.py
+        run: jbang tests/ValidateSkills.java
       - name: Verify skill installation
         run: bash tests/test-installation.sh
