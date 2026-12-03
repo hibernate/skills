@@ -23,12 +23,15 @@ description: >
 
 | Tool | What it enables |
 | --- | --- |
-| [ORM build plugins](https://hibernate.org/orm/tooling/) | Maven `org.hibernate.orm:hibernate-maven-plugin` and Gradle plugin ID `org.hibernate.orm` provide optional build-time bytecode enhancement. ORM 7.4 integrated Hibernate Tools reverse engineering into these plugins. The Maven plugin also offers `transformHbm` for converting legacy mapping XML. |
-| [Hibernate Tools](https://hibernate.org/tools/documentation/) | Reverse-engineer entities and other artifacts from an existing database schema. For older setups, check the standalone `hibernate-tools-maven` and `hibernate-tools-gradle` documentation. |
+| [ORM build plugins](https://hibernate.org/orm/tooling/) | Maven `org.hibernate.orm:hibernate-maven-plugin` and Gradle plugin ID `org.hibernate.orm` provide optional build-time bytecode enhancement. Starting with ORM 7.4, they can also reverse-engineer entities from an existing database schema. The Maven plugin also offers `transformHbm` for converting legacy mapping XML. |
 | [Hibernate Processor](https://hibernate.org/orm/processor/) | `org.hibernate.orm:hibernate-processor` generates the Jakarta Persistence static metamodel, checks supported queries at compile time, and generates Jakarta Data repositories. Older ORM series may use `hibernate-jpamodelgen`. |
 | [Search annotation processor](https://docs.hibernate.org/stable/search/reference/en-US/html_single/#static-metamodel) | `org.hibernate.search:hibernate-search-processor` generates a typed search metamodel from indexed mappings. |
 | [Validator annotation processor](https://hibernate.org/validator/tooling/) | `org.hibernate.validator:hibernate-validator-annotation-processor` checks constraint declarations at compile time. |
 | [Hibernate migration recipes](https://github.com/hibernate/hibernate-migration-recipes) | `org.hibernate.migration:hibernate-migration-recipes` supplies OpenRewrite recipes for supported upgrades. Run them via OpenRewrite's Maven or Gradle plugin, select the recipe for the target series, and review the generated changes and migration guide. |
+
+The standalone Hibernate Tools plugins moved into Hibernate ORM in 7.4.
+For updated coordinates and migration steps, see
+[Hibernate Tools Moves to Hibernate ORM](https://in.relation.to/2026/05/04/hibernate-tools-moves-to-orm/).
 
 ## Find version-matched documentation
 
