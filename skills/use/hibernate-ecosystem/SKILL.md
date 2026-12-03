@@ -8,6 +8,20 @@ description: >
 
 # Hibernate libraries and tooling
 
+## Using Hibernate in frameworks
+
+Start with the docs for the application's framework or server version.
+Its managed dependencies, configuration, and persistence bootstrap may
+override the standalone Hibernate setup below. Use Hibernate docs for the
+version your framework actually supplies.
+
+| Framework | Where to start |
+| --- | --- |
+| Spring Boot | Add `org.springframework.boot:spring-boot-starter-data-jpa` and configure the datasource and `spring.jpa.*` properties. [JPA and Spring Data JPA](https://docs.spring.io/spring-boot/reference/data/sql.html#data.sql.jpa-and-spring-data) |
+| Quarkus | Add `io.quarkus:quarkus-hibernate-orm` and the JDBC extension for your database. Configure the datasource and ORM in `application.properties`. [Hibernate ORM guide](https://quarkus.io/guides/hibernate-orm) |
+| WildFly | Use the server-provided Hibernate ORM and configure a persistence unit with a WildFly datasource. [Hibernate quickstart](https://docs.wildfly.org/quickstart/hibernate/README.html) |
+| Open Liberty | Configure Hibernate as a third-party Jakarta Persistence provider and select the persistence container feature for your Liberty version. [Hibernate persistence unit example](https://www.openliberty.io/docs/latest/data-store-configuration.html) |
+
 ## Libraries
 
 Add library coordinates under Maven `<dependencies>` or Gradle
