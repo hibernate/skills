@@ -3,7 +3,8 @@ name: hibernate-metadata
 description: >
   Query Hibernate project metadata (maintained series, branches, status)
   from hibernate.org JSON files. Use when determining which branches are
-  maintained, mapping series to git branches, or checking project status.
+  maintained, mapping series to git branches, checking project status, or
+  finding documentation for a release series.
 ---
 
 # Hibernate Project Metadata
@@ -49,6 +50,23 @@ The series key (e.g. `"7.4"`) is the git branch name. Exception: the
 (`main`) instead of a named branch. Check whether the branch actually
 exists before assuming. Some projects (e.g. ORM) create the development
 branch early; others keep development on `main` until branching.
+
+## Find documentation for a release series
+
+Use the major.minor series from the application's resolved dependency version.
+For example, look up ORM 7.4 documentation and migration links:
+
+```bash
+curl -fsSL https://hibernate.org/metadata/orm.json \
+  | jq --arg series '7.4' '.series[$series].links | {doc, reference_doc, introduction, reference, migration, whats_new}'
+```
+
+`doc.html_url` points to the series documentation index and
+`reference_doc.html_url` to the main guide, when present. Categorized entries
+such as `introduction`, `reference`, and `migration` can contain named links
+in an `html` field. Resolve paths beginning with `/` against
+`https://hibernate.org` and replace `{series.version}` with the series key.
+Available fields vary by project and series.
 
 ## Example commands
 
