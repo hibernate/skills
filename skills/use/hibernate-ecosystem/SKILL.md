@@ -10,24 +10,32 @@ description: >
 
 ## Libraries
 
-| Project | What it enables |
-| --- | --- |
-| [Hibernate ORM](https://hibernate.org/orm/) | Map Java objects to relational databases with Jakarta Persistence, HQL, and Criteria. ORM modules include Envers for auditing, Spatial for geographic data, and Vector for vector queries. |
-| [Hibernate Data Repositories](https://hibernate.org/repositories/) | Generate Jakarta Data repository implementations at compile time with Hibernate Processor. Uses Hibernate ORM. |
-| [Hibernate Search](https://hibernate.org/search/) | Index domain objects and query them with Lucene, Elasticsearch, or OpenSearch. Integrates with ORM for automatic indexing and also has a standalone mapper. |
-| [Hibernate Validator](https://hibernate.org/validator/) | Validate object, method, and constructor constraints through Jakarta Validation. |
-| [Hibernate Reactive](https://hibernate.org/reactive/) | Use ORM mappings with nonblocking SQL clients and Mutiny or CompletionStage APIs. |
-| [Hibernate NoSQL](https://hibernate.org/nosql/) | Use ORM mappings with supported NoSQL datastores via connectors and dialects. Check the release page for availability and supported backends. |
+Add library coordinates under Maven `<dependencies>` or Gradle
+`implementation`. Use a compatible version from the application's BOM when
+available. The setup links point to stable docs where available.
+
+| Project | What it enables | How to add it |
+| --- | --- | --- |
+| Hibernate ORM | Relational persistence with Jakarta Persistence, HQL, and Criteria. ORM modules include Envers for auditing, Spatial for geographic data, and Vector for vector queries. | Add `org.hibernate.orm:hibernate-core` and the JDBC driver for your database. Use `org.hibernate.orm:hibernate-platform` to align ORM modules such as `hibernate-envers`, `hibernate-spatial`, and `hibernate-vector`. [ORM quickstart](https://docs.hibernate.org/stable/orm/quickstart/html_single/) |
+| Hibernate Data Repositories | Generate Jakarta Data repository implementations at compile time. | Add `jakarta.data:jakarta.data-api` and Hibernate ORM, then configure Hibernate Processor. [Project setup](https://docs.hibernate.org/stable/orm/repositories/html_single/) |
+| Hibernate Search | Index domain objects and query them with Lucene, Elasticsearch, or OpenSearch. | Under `org.hibernate.search`, add `hibernate-search-mapper-orm` or `hibernate-search-mapper-pojo-standalone` plus either `hibernate-search-backend-lucene` or `hibernate-search-backend-elasticsearch` (also for OpenSearch). Use `hibernate-search-bom` to align versions. [ORM setup](https://docs.hibernate.org/stable/search/getting-started/orm/en-US/html_single/) · [Standalone setup](https://docs.hibernate.org/stable/search/getting-started/standalone/en-US/html_single/) |
+| Hibernate Validator | Validate object, method, and constructor constraints through Jakarta Validation. | Add `org.hibernate.validator:hibernate-validator` and, for standalone use with the default message interpolator, a Jakarta EL implementation such as `org.glassfish.expressly:expressly`. [Getting started](https://docs.hibernate.org/stable/validator/reference/en-US/html_single/#validator-gettingstarted) |
+| Hibernate Reactive | Use ORM mappings with nonblocking SQL clients and Mutiny or CompletionStage APIs. | Add `org.hibernate.reactive:hibernate-reactive-core` and the Vert.x client for your database. Check compatibility before choosing the Reactive series. [Project setup](https://docs.hibernate.org/stable/reactive/reference/html_single/) · [Release compatibility](https://hibernate.org/reactive/releases/) |
+| Hibernate NoSQL | Use ORM mappings with supported NoSQL datastores. | For Milvus or Neo4j, import `org.hibernate.nosql:hibernate-platform` and add `hibernate-nosql-core` plus the backend module from the same group. For MongoDB, see the separately published MongoDB extension. [NoSQL 1.0 development guide](https://docs.hibernate.org/nosql/1.0/userguide/html_single/) · [Supported datastores](https://hibernate.org/nosql/) |
 
 ## Build and upgrade tooling
 
-| Tool | What it enables |
-| --- | --- |
-| [ORM build plugins](https://hibernate.org/orm/tooling/) | Maven `org.hibernate.orm:hibernate-maven-plugin` and Gradle plugin ID `org.hibernate.orm` provide optional build-time bytecode enhancement. Starting with ORM 7.4, they can also reverse-engineer entities from an existing database schema. The Maven plugin also offers `transformHbm` for converting legacy mapping XML. |
-| [Hibernate Processor](https://hibernate.org/orm/processor/) | `org.hibernate.orm:hibernate-processor` generates the Jakarta Persistence static metamodel, checks supported queries at compile time, and generates Jakarta Data repositories. Older ORM series may use `hibernate-jpamodelgen`. |
-| [Search annotation processor](https://docs.hibernate.org/stable/search/reference/en-US/html_single/#static-metamodel) | `org.hibernate.search:hibernate-search-processor` generates a typed search metamodel from indexed mappings. |
-| [Validator annotation processor](https://hibernate.org/validator/tooling/) | `org.hibernate.validator:hibernate-validator-annotation-processor` checks constraint declarations at compile time. |
-| [Hibernate migration recipes](https://github.com/hibernate/hibernate-migration-recipes) | `org.hibernate.migration:hibernate-migration-recipes` supplies OpenRewrite recipes for supported upgrades. Run them via OpenRewrite's Maven or Gradle plugin, select the recipe for the target series, and review the generated changes and migration guide. |
+For annotation processors, use `maven-compiler-plugin` with
+`annotationProcessorPaths` or Gradle's `annotationProcessor` configuration.
+Match the processor version to the corresponding Hibernate library.
+
+| Tool | What it enables | How to add it |
+| --- | --- | --- |
+| ORM build plugins | Optional build-time bytecode enhancement. Starting with ORM 7.4, they also reverse-engineer entities from an existing schema. The Maven plugin offers `transformHbm` for legacy mapping XML. | Declare `org.hibernate.orm:hibernate-maven-plugin` under Maven `<build><plugins>` or apply Gradle plugin ID `org.hibernate.orm`, then configure the relevant goal or task. [Maven and Gradle setup](https://hibernate.org/orm/tooling/#tooling-for-hibernate-orm) |
+| Hibernate Processor | Generate the Jakarta Persistence static metamodel and Jakarta Data repositories, and check supported queries at compile time. | Add `org.hibernate.orm:hibernate-processor` to the processor path. Older ORM series may use `hibernate-jpamodelgen`. [Processor setup](https://docs.hibernate.org/stable/orm/repositories/html_single/) |
+| Search annotation processor | Generate a typed search metamodel from indexed mappings. | Add `org.hibernate.search:hibernate-search-processor` and the same Search backend used by the application to the processor path. [Enabling the processor](https://docs.hibernate.org/stable/search/reference/en-US/html_single/#static-metamodel) |
+| Validator annotation processor | Check constraint declarations at compile time. | Add `org.hibernate.validator:hibernate-validator-annotation-processor` to the processor path. [Maven and Gradle setup](https://docs.hibernate.org/stable/validator/reference/en-US/html_single/#validator-annotation-processor) |
+| Hibernate migration recipes | Automate supported upgrade edits with OpenRewrite. | Add `org.hibernate.migration:hibernate-migration-recipes` as an OpenRewrite Maven plugin dependency or a Gradle `rewrite` dependency. Activate the recipe for the target series and preview with `rewrite:dryRun` or `rewriteDryRun`. [Available recipes](https://github.com/hibernate/hibernate-migration-recipes#available-migrations) · [Maven](https://docs.openrewrite.org/reference/rewrite-maven-plugin) · [Gradle](https://docs.openrewrite.org/reference/gradle-plugin-configuration) |
 
 The standalone Hibernate Tools plugins moved into Hibernate ORM in 7.4.
 For updated coordinates and migration steps, see
@@ -38,8 +46,7 @@ For updated coordinates and migration steps, see
 Check the resolved dependency versions or framework BOM before choosing docs
 or adding tooling. Use the project's **Releases** page for compatibility and
 artifact coordinates, and **Documentation** or **Migration guides** for the
-matching series. Configure processors on the compiler's annotation processor
-path in Maven or with `annotationProcessor` in Gradle.
+matching series.
 
 The metadata at `https://hibernate.org/metadata/<slug>.json` covers `orm`,
 `search`, `validator`, `reactive`, and `nosql`. Select the application's
@@ -54,5 +61,4 @@ Look for `reference_doc.html_url`, `doc.html_url`, and migration entries.
 Resolve relative URLs against `https://hibernate.org` and replace
 `{series.version}` placeholders with the selected series. For new
 applications, look for `status: latest-stable` and check compatibility across
-projects. Use the recipe README and the ORM tooling docs for plugin and
-recipe details.
+projects.
