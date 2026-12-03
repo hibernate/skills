@@ -7,8 +7,7 @@ Hibernate projects and for building applications with Hibernate.
 
 This repository is experimental and may change substantially.
 Project-specific contributor skills, such as the Hibernate ORM skill,
-may move to their respective project repositories. Application-developer
-skills are not yet available.
+may move to their respective project repositories.
 
 ## Layout
 
@@ -19,7 +18,8 @@ projects.
 
 ### Using Hibernate in applications
 
-Application-developer skills will go under `skills/use/` when they are added.
+`skills/use/` contains skills for application developers, including
+[an overview of Hibernate libraries and tooling](skills/use/hibernate-tooling/SKILL.md).
 
 Each skill has its own directory with a `SKILL.md` and any supporting files
 it needs.
