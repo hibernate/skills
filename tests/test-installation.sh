@@ -11,5 +11,5 @@ npx --yes skills@1.10.0 add "$repository" \
     --skill hibernate-metadata hibernate-orm --agent claude-code --copy --yes
 
 for skill in hibernate-metadata hibernate-orm; do
-    diff -r "$repository/skills/contributors/$skill" ".claude/skills/$skill"
+    diff -r "$repository/skills/contribute/$skill" ".claude/skills/$skill"
 done

@@ -12,9 +12,14 @@ skills are not yet available.
 
 ## Layout
 
-- `skills/contributors/` contains skills for developing and maintaining
-  Hibernate projects.
-- `skills/users/` is reserved for skills for application developers.
+### Contributing to Hibernate
+
+`skills/contribute/` contains skills for developing and maintaining Hibernate
+projects.
+
+### Using Hibernate in applications
+
+Application-developer skills will go under `skills/use/` when they are added.
 
 Each skill has its own directory with a `SKILL.md` and any supporting files
 it needs.
@@ -30,7 +35,7 @@ npx skills add hibernate/skills --skill hibernate-metadata
 
 ## Contributing
 
-Place new skills in the directory for their intended audience. In the
+Place new skills in the directory that matches the work they support. In the
 `SKILL.md` description, explain what the skill helps an agent do and when to
 use it. Keep supporting files with the skill and link to them using relative
 paths.
