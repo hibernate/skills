@@ -1,5 +1,5 @@
 ---
-name: hibernate-tooling
+name: hibernate-ecosystem
 description: >
   Choose Hibernate libraries, Maven and Gradle plugins, annotation processors,
   or upgrade recipes for an application. Use when identifying available
