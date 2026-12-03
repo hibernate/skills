@@ -10,8 +10,6 @@ export DISABLE_TELEMETRY=1
 npx --yes skills@1.10.0 add "$repository" \
     --skill hibernate-metadata hibernate-orm hibernate-tooling --agent claude-code --copy --yes
 
-for skill in hibernate-metadata hibernate-orm; do
-    diff -r "$repository/skills/contribute/$skill" ".claude/skills/$skill"
+for skill_path in contribute/hibernate-orm use/hibernate-metadata use/hibernate-tooling; do
+    diff -r "$repository/skills/$skill_path" ".claude/skills/${skill_path##*/}"
 done
-
-diff -r "$repository/skills/use/hibernate-tooling" ".claude/skills/hibernate-tooling"

@@ -14,12 +14,13 @@ may move to their respective project repositories.
 ### Contributing to Hibernate
 
 `skills/contribute/` contains skills for developing and maintaining Hibernate
-projects.
+projects. Contributors can also install the skills under `skills/use/`.
 
 ### Using Hibernate in applications
 
 `skills/use/` contains skills for application developers, including
-[an overview of Hibernate libraries and tooling](skills/use/hibernate-tooling/SKILL.md).
+[an overview of Hibernate libraries and tooling](skills/use/hibernate-tooling/SKILL.md)
+and [guidance on Hibernate project metadata](skills/use/hibernate-metadata/SKILL.md).
 
 Each skill has its own directory with a `SKILL.md` and any supporting files
 it needs.
