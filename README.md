@@ -6,17 +6,8 @@ Hibernate projects and for building applications with Hibernate.
 ## Status
 
 This repository is experimental and may change substantially.
-Project-specific contributor skills, such as the Hibernate ORM skill,
-may move to their respective project repositories.
 
 ## Layout
-
-### Contributing to Hibernate
-
-`skills/contribute/` contains skills for developing and maintaining Hibernate
-projects. Contributors can also install the skills under `skills/use/`.
-
-### Using Hibernate in applications
 
 `skills/use/` contains skills for application developers, including
 [an overview of Hibernate libraries and tooling](skills/use/hibernate-ecosystem/SKILL.md)

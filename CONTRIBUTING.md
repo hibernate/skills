@@ -18,9 +18,7 @@ for general contribution and pull request conventions.
 Use the relevant project's documentation for general explanations and API
 guidance. Link to it from a skill when that helps an agent find the right
 section or release series. Keep repository-specific development guidance in
-the project it applies to, typically in its `AGENTS.md`. The existing
-`hibernate-orm` skill is a candidate for moving into Hibernate ORM's
-`AGENTS.md` in a follow-up.
+the project it applies to, typically in its `AGENTS.md`.
 
 ## Writing and checking skills
 
